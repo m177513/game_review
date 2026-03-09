@@ -1,0 +1,95 @@
+project:
+  name: retro_vertical_shmup_doc
+  preferred_profile: vertical_3x4
+
+render:
+  profiles:
+    vertical_3x4:
+      width: 1080
+      height: 1440
+      fps: 60
+      background_color: "black"
+      pixel_format: "yuv420p"
+  preserve_aspect: true
+  avoid_crop: true
+  fit_mode: "letterbox"
+
+subtitles:
+  max_lines: 2
+  max_chars_per_line: 20
+  min_duration_sec: 1.3
+  max_duration_sec: 6.0
+  chars_per_second: 7.5
+  style:
+    font: "Arial"
+    font_size: 44
+    primary_color: "&H00FFFFFF"
+    outline_color: "&H00000000"
+    outline: 2
+    shadow: 1
+    bottom_margin_ratio: 0.12
+    safe_area_ratio:
+      left: 0.08
+      right: 0.08
+      top: 0.08
+      bottom: 0.15
+
+analysis:
+  sample_fps: 2
+  min_scene_len_sec: 1.2
+  max_scene_len_sec: 8.0
+  frame_diff_threshold: 18.0
+  motion_weight: 0.45
+  edge_density_weight: 0.25
+  brightness_spike_weight: 0.30
+  thumbnail_time_ratio: 0.5
+
+scene_types:
+  - title_screen
+  - attract_demo
+  - stage_start
+  - enemy_swarm
+  - heavy_bullet
+  - explosion_cluster
+  - charge_attack
+  - boss_intro
+  - boss_fight
+  - stage_clear
+  - game_over
+
+scene_priorities:
+  intro:
+    - title_screen
+    - attract_demo
+    - stage_start
+  gameplay:
+    - enemy_swarm
+    - charge_attack
+    - heavy_bullet
+    - explosion_cluster
+  difficulty:
+    - heavy_bullet
+    - enemy_swarm
+    - boss_fight
+  ending:
+    - stage_clear
+    - game_over
+    - boss_fight
+
+script_mapping:
+  section_keywords:
+    intro: ["인트로", "도입", "시작", "타이틀", "아케이드"]
+    gameplay: ["게임성", "기체", "차지", "공격", "스테이지", "밸런스"]
+    difficulty: ["난이도", "탄막", "위기", "어렵", "회피", "패턴"]
+    ending: ["결론", "총평", "마무리", "엔딩", "추천", "클리어"]
+  explicit_scene_keywords:
+    boss_intro: ["보스 등장", "보스 진입"]
+    boss_fight: ["보스전", "보스 패턴"]
+    game_over: ["게임오버"]
+    stage_clear: ["스테이지 클리어", "클리어"]
+
+meta:
+  youtube_title_templates:
+    - "[레트로 슈팅 다큐] {game}: 탄막과 밸런스를 다시 보다"
+    - "{game} 리뷰: 아케이드 감성과 난이도 분석"
+    - "{game} 플레이 분석 | 보스전, 탄막, 기체 운용 핵심"
